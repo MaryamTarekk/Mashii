@@ -1,0 +1,631 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   MASHI CONTEMPORARY EDITORIAL DESIGN SYSTEM
+   Dusty Rose · Soft Pink · Deep Plum
+   Light: #F4E9E8 / #FFFFFF / #C77C82 / #E5C9C9 / #532E3A / #30252A
+   Dark:  #21191E / #30232A / #3B2A33 / #D18B91 / #A96873 / #E8C4C5 / #F7EEEE
+========================================================================= */
+:root,
+html[data-theme="light"] {
+  --canvas: #F4E9E8;
+  --surface: #FAF3F2;
+  --card: #FFFFFF;
+  --card-elevated: #FFFFFF;
+  --primary: #C77C82;
+  --primary-hover: #B66A72;
+  --primary-ink: #FFFFFF;
+  --secondary: #E5C9C9;
+  --accent: #532E3A;
+  --ink: #30252A;
+  --ink-2: #78666D;
+  --ink-muted: #78666D;
+  --border: #E9D9D9;
+  --border-strong: #D6BEC0;
+  --primary-soft: rgba(199, 124, 130, 0.12);
+  --accent-soft: rgba(83, 46, 58, 0.08);
+  --glass: rgba(255, 255, 255, 0.92);
+  --shadow-card: 0 18px 40px -26px rgba(48, 37, 42, 0.16);
+
+  /* Semantic aliases so every existing utility seamlessly adopts Dusty Rose & Deep Plum */
+  --gold: var(--primary);
+  --gold-bright: var(--primary-hover);
+  --gold-ink: var(--accent);
+  --gold-soft: var(--primary-soft);
+
+  --font-display: 'Alexandria', system-ui, sans-serif;
+  --font-editorial: 'Alexandria', system-ui, sans-serif;
+  --font-sans: 'Alexandria', system-ui, sans-serif;
+}
+
+html[data-theme="dark"] {
+  --canvas: #21191E;
+  --surface: #291F25;
+  --card: #30232A;
+  --card-elevated: #3B2A33;
+  --primary: #D18B91;
+  --primary-hover: #E0A0A4;
+  --primary-ink: #21191E;
+  --secondary: #A96873;
+  --accent: #E8C4C5;
+  --ink: #F7EEEE;
+  --ink-2: #C2AEB4;
+  --ink-muted: #C2AEB4;
+  --border: #49343D;
+  --border-strong: #624653;
+  --primary-soft: rgba(209, 139, 145, 0.14);
+  --accent-soft: rgba(232, 196, 197, 0.10);
+  --glass: rgba(48, 35, 42, 0.92);
+  --shadow-card: 0 22px 48px -26px rgba(12, 8, 10, 0.72);
+
+  --gold: var(--primary);
+  --gold-bright: var(--primary-hover);
+  --gold-ink: var(--accent);
+  --gold-soft: var(--primary-soft);
+}
+
+html[dir="rtl"] {
+  --font-display: 'Alexandria', system-ui, sans-serif;
+  --font-editorial: 'Alexandria', system-ui, sans-serif;
+  --font-sans: 'Alexandria', system-ui, sans-serif;
+}
+
+html[dir="ltr"] {
+  --font-display: 'Manrope', system-ui, sans-serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  color: var(--ink);
+  transition: background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  color: var(--ink);
+  overflow-x: clip;
+  transition: background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+html[dir="ltr"] .eyebrow {
+  letter-spacing: 0.2em;
+}
+
+html[dir="rtl"] .eyebrow {
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .display-title {
+  line-height: 1.3;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+html[dir="ltr"] .display-title {
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+/* Smooth theme transition helper */
+.theme-surface {
+  transition: background-color 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================================================
+   REFINED EDITORIAL MOTION KEYFRAMES
+========================================================================= */
+@keyframes kenBurnsSlow {
+  0% { transform: scale(1.0); }
+  100% { transform: scale(1.06); }
+}
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideProgress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pageEnter {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marqueeLtr {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes stripScrollUp {
+  0% { transform: translate3d(0, 0%, 0); }
+  100% { transform: translate3d(0, -38%, 0); }
+}
+
+@keyframes stripScrollDown {
+  0% { transform: translate3d(0, -38%, 0); }
+  100% { transform: translate3d(0, 0%, 0); }
+}
+
+@keyframes stripLockCenter {
+  0% { transform: translate3d(0, -52%, 0); }
+  100% { transform: translate3d(0, 0%, 0); }
+}
+
+.animate-strip-up {
+  animation: stripScrollUp 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-strip-down {
+  animation: stripScrollDown 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-strip-center {
+  animation: stripLockCenter 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 9s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-hero-up {
+  animation: heroFadeUp 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-up-delay-1 {
+  animation: heroFadeUp 700ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both;
+}
+
+.animate-hero-up-delay-2 {
+  animation: heroFadeUp 720ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.animate-hero-up-delay-3 {
+  animation: heroFadeUp 740ms cubic-bezier(0.22, 1, 0.36, 1) 270ms both;
+}
+
+.animate-slide-progress {
+  transform-origin: left center;
+  animation: slideProgress 6.5s linear forwards;
+}
+
+html[dir="rtl"] .animate-slide-progress {
+  transform-origin: right center;
+}
+
+.animate-page-enter {
+  animation: pageEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-heart-pop {
+  animation: heartPop 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeLtr 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* =========================================================================
+   CONTEMPORARY EDITORIAL BUTTONS, INPUTS & SURFACES
+========================================================================= */
+@layer components {
+  .btn-gold,
+  .btn-primary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    background-color: var(--primary);
+    color: var(--primary-ink);
+    border: 1px solid var(--primary);
+    border-radius: 4px;
+    padding: 0.8rem 1.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 240ms ease, border-color 240ms ease,
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+    cursor: pointer;
+  }
+
+  .btn-gold:hover,
+  .btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 12px 26px -14px rgba(83, 46, 58, 0.45);
+  }
+
+  .btn-obsidian,
+  .btn-plum {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    background-color: var(--accent);
+    color: var(--canvas);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 0.8rem 1.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: background-color 240ms ease, color 240ms ease,
+      border-color 240ms ease, transform 240ms ease;
+    cursor: pointer;
+  }
+
+  .btn-obsidian:hover,
+  .btn-plum:hover {
+    background-color: var(--primary);
+    color: var(--primary-ink);
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    background-color: transparent;
+    color: var(--accent);
+    border: 1px solid var(--border-strong);
+    border-radius: 4px;
+    padding: 0.8rem 1.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 240ms ease;
+    cursor: pointer;
+  }
+
+  .btn-outline-dark:hover {
+    background-color: var(--accent);
+    color: var(--canvas);
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline-light {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    background-color: rgba(247, 238, 238, 0.08);
+    color: #F7EEEE;
+    border: 1px solid rgba(247, 238, 238, 0.36);
+    border-radius: 4px;
+    padding: 0.8rem 1.65rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: all 240ms ease;
+    cursor: pointer;
+  }
+
+  .btn-outline-light:hover {
+    background-color: #F7EEEE;
+    color: #30252A;
+    border-color: #F7EEEE;
+    transform: translateY(-1px);
+  }
+
+  /* Adaptive Editorial Inputs */
+  .mashi-input,
+  .mashi-input-dark {
+    width: 100%;
+    background-color: var(--card-elevated);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.76rem 0.95rem;
+    font-size: 0.885rem;
+    color: var(--ink);
+    transition: border-color 200ms ease, box-shadow 200ms ease,
+      background-color 320ms ease, color 320ms ease;
+  }
+
+  .mashi-input::placeholder,
+  .mashi-input-dark::placeholder {
+    color: var(--ink-muted);
+  }
+
+  .mashi-input:focus,
+  .mashi-input-dark:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-soft);
+  }
+
+  .mashi-input option,
+  .mashi-input-dark option {
+    background-color: var(--card);
+    color: var(--ink);
+  }
+
+  .luxury-card {
+    transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 280ms ease,
+      background-color 360ms ease;
+  }
+
+  .luxury-card:hover {
+    box-shadow: var(--shadow-card);
+    border-color: var(--primary);
+  }
+
+  /* Calm Editorial Header / Accent Band (Deep Plum in Light Mode, Elevated Plum in Dark Mode) */
+  .obsidian-spotlight,
+  .editorial-plum-band {
+    background-color: #532E3A;
+    color: #F7EEEE;
+  }
+
+  .obsidian-panel-band {
+    background-color: var(--surface);
+    color: var(--ink);
+  }
+}
+
+html[data-theme="dark"] .obsidian-spotlight,
+html[data-theme="dark"] .editorial-plum-band {
+  background-color: #30232A;
+  color: #F7EEEE;
+}
+
+/* Editorial Image Zoom */
+.editorial-img {
+  transition: transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.group:hover .editorial-img {
+  transform: scale(1.045);
+}
+
+/* Scroll Reveal Helpers */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.reveal-hidden-left {
+  opacity: 0;
+  transform: translate3d(-72px, 0, 0);
+}
+
+.reveal-hidden-right {
+  opacity: 0;
+  transform: translate3d(72px, 0, 0);
+}
+
+.reveal-hidden-scale {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Subtle Editorial Sibling Focus Grid */
+@media (min-width: 1024px) {
+  .spotlight-grid .spotlight-grid-item.reveal-visible {
+    transition: opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .spotlight-grid:has(.spotlight-grid-item:hover) .spotlight-grid-item.reveal-visible:not(:hover) {
+    opacity: 0.76;
+  }
+
+  .spotlight-grid .spotlight-grid-item.reveal-visible:hover {
+    opacity: 1;
+    transform: translateY(-4px);
+    z-index: 10;
+  }
+}
+
+/* Custom Editorial Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+/* =========================================================================
+   REAL-WORLD RIYADH INTERACTIVE MAP (LEAFLET EDITORIAL STYLING)
+========================================================================= */
+/* Critical Leaflet 1.9 fix: prevent plus-lighter additive blending from blowing out tiles to solid white */
+html .leaflet-container img.leaflet-tile,
+html .leaflet-container .leaflet-tile {
+  mix-blend-mode: normal !important;
+}
+
+.leaflet-tile-pane {
+  isolation: isolate;
+}
+
+.leaflet-marker-pane {
+  z-index: 600 !important;
+}
+
+.mashi-map-light .leaflet-tile-pane {
+  filter: saturate(0.72) sepia(0.08) hue-rotate(-14deg) brightness(1.01) contrast(0.98);
+}
+
+.mashi-map-dark .leaflet-tile-pane {
+  filter: sepia(0.18) hue-rotate(-36deg) saturate(1.15) brightness(0.92) contrast(1.06);
+}
+
+.mashi-map-satellite .leaflet-tile-pane {
+  filter: contrast(1.03) saturate(1.04);
+}
+
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background-color: var(--surface) !important;
+}
+
+.leaflet-control-attribution {
+  background: var(--glass) !important;
+  color: var(--ink-2) !important;
+  font-size: 10px !important;
+  padding: 2px 8px !important;
+  border-top-left-radius: 4px;
+}
+
+.leaflet-control-attribution a {
+  color: var(--accent) !important;
+}
+
+.mashi-map-pin-wrapper {
+  background: transparent !important;
+  border: none !important;
+}
+
+.mashi-map-pin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background-color: var(--card);
+  color: var(--ink);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 8px 22px -6px rgba(48, 37, 42, 0.28);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.mashi-map-pin:hover {
+  transform: translate(-50%, -56%) scale(1.05);
+  border-color: var(--primary);
+  z-index: 900;
+}
+
+.mashi-map-pin.is-active {
+  background-color: #532E3A;
+  color: #F7EEEE;
+  border-color: #E8C4C5;
+  transform: translate(-50%, -58%) scale(1.08);
+  box-shadow: 0 14px 30px -6px rgba(83, 46, 58, 0.55);
+}
+
+html[data-theme="dark"] .mashi-map-pin.is-active {
+  background-color: #D18B91;
+  color: #21191E;
+  border-color: #F7EEEE;
+}
+
+.mashi-map-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background-color: var(--primary);
+  flex-shrink: 0;
+}
+
+.mashi-map-pin.is-active .mashi-map-pin-dot {
+  background-color: #E8C4C5;
+}
+
+html[data-theme="dark"] .mashi-map-pin.is-active .mashi-map-pin-dot {
+  background-color: #21191E;
+}
+
+.mashi-map-pin-count {
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0.78;
+  padding-inline-start: 5px;
+  border-inline-start: 1px solid currentColor;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal-hidden,
+  .reveal-hidden-left,
+  .reveal-hidden-right,
+  .reveal-hidden-scale {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
