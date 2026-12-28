@@ -28,7 +28,7 @@ import {
   StickyOrbital3DRunway,
   Tilt3DCard,
 } from '../components/Luxury3D';
-import { RiyadhInteractiveMap } from '../components/RiyadhInteractiveMap';
+import { RealEstate3DExplorer } from '../components/explorer/RealEstate3DExplorer';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
 import {
@@ -479,13 +479,13 @@ export const HomePage: React.FC = () => {
       </ScrollThemeZone>
 
       {/* =====================================================================
-          ZONE 3: SIGNATURE COMPLEXES SWITCHER + REAL INTERACTIVE RIYADH MAP
+          ZONE 3: SIGNATURE COMPLEXES SWITCHER + PHOTOREALISTIC 2.5D/3D EXPLORER
       ====================================================================== */}
       <ScrollThemeZone theme="dark" id="buildings">
         <ComplexVerticalSwitcher />
 
-        {/* Real Interactive Riyadh Neighborhood Map (Street + Satellite + Real Photos) */}
-        <RiyadhInteractiveMap />
+        {/* Photorealistic 2.5D Aerial Exterior → Building → Floor Plan → 360° Interior Walkthrough */}
+        <RealEstate3DExplorer />
       </ScrollThemeZone>
 
       {/* =====================================================================
