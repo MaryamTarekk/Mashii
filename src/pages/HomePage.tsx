@@ -150,7 +150,7 @@ export const HomePage: React.FC = () => {
             setHeroParallax({ x: nx, y: ny });
           }}
           onMouseLeave={() => setHeroParallax({ x: 0, y: 0 })}
-          className={`relative min-h-[600px] lg:min-h-[76vh] max-h-[780px] flex flex-col justify-between overflow-hidden pt-24 pb-7 lg:pt-28 lg:pb-9 transition-colors duration-300 ${
+          className={`relative min-h-[100svh] w-full flex flex-col justify-between overflow-hidden pt-24 pb-8 lg:pt-28 lg:pb-10 transition-colors duration-300 ${
             isDark ? 'bg-[#21191E] text-[#F7EEEE]' : 'bg-[#F4E9E8] text-[#30252A]'
           }`}
         >
@@ -201,25 +201,25 @@ export const HomePage: React.FC = () => {
             );
           })}
 
-          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10 my-auto py-4 lg:py-6">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-              <div key={activeSlide.id} className="lg:col-span-8 space-y-4">
-                <div className="animate-hero-up inline-flex items-center gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--card)]/92 px-3 py-1 backdrop-blur-xs">
+          <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14 my-auto py-8 lg:py-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+              <div key={activeSlide.id} className="lg:col-span-8 space-y-5">
+                <div className="animate-hero-up inline-flex items-center gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--card)]/92 px-3.5 py-1.5 backdrop-blur-xs">
                   <Sparkles className="h-3.5 w-3.5 text-[var(--primary)]" />
                   <span className="eyebrow text-[var(--accent)]">
                     {t(activeSlide.tagAr, activeSlide.tagEn)}
                   </span>
                 </div>
 
-                <h1 className="animate-hero-up-delay-1 font-editorial display-title text-[2rem] sm:text-[2.85rem] lg:text-[3.55rem] font-semibold text-[var(--accent)] max-w-3xl">
+                <h1 className="animate-hero-up-delay-1 font-editorial display-title text-[2.3rem] sm:text-[3.35rem] lg:text-[4.25rem] font-semibold text-[var(--accent)] max-w-4xl">
                   {t(activeSlide.titleAr, activeSlide.titleEn)}
                 </h1>
 
-                <p className="animate-hero-up-delay-2 max-w-xl text-sm sm:text-base leading-relaxed text-[var(--ink-2)]">
+                <p className="animate-hero-up-delay-2 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--ink-2)]">
                   {t(activeSlide.subtitleAr, activeSlide.subtitleEn)}
                 </p>
 
-                <div className="animate-hero-up-delay-3 flex flex-wrap items-center gap-3 pt-1">
+                <div className="animate-hero-up-delay-3 flex flex-wrap items-center gap-3.5 pt-2">
                   <SplitPillLink
                     to="/properties-list"
                     label={t('استكشف الشقق المتاحة', 'Explore Available Residences')}
@@ -304,12 +304,12 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Editorial Search Console */}
-          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10 mt-4">
+          <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-14 mt-4">
             <form
               onSubmit={handleHeroSearch}
-              className="rounded-[6px] border border-[var(--border)] border-t-[2px] border-t-[var(--primary)] bg-[var(--card)]/96 backdrop-blur-sm text-[var(--ink)] shadow-[var(--shadow-card)] p-3.5 sm:p-4 lg:p-5 transition-colors duration-300"
+              className="rounded-[6px] border border-[var(--border)] border-t-[2px] border-t-[var(--primary)] bg-[var(--card)]/96 backdrop-blur-sm text-[var(--ink)] shadow-[var(--shadow-card)] p-4 sm:p-5 lg:p-6 transition-colors duration-300"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
                 <div className="lg:col-span-4">
                   <label
                     htmlFor="hero-district"
