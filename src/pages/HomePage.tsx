@@ -8,8 +8,10 @@ import {
   ChevronRight,
   Mail,
   MessageCircle,
+  Pause,
   Phone,
   Play,
+  Quote,
   Search,
   Sparkles,
   Star,
@@ -104,7 +106,7 @@ export const HomePage: React.FC = () => {
   const [classification, setClassification] = useState('');
   const [status, setStatus] = useState('');
 
-  const [reviewIdx, setReviewIdx] = useState(0);
+  const [reviewsPaused, setReviewsPaused] = useState(false);
 
   const [consultName, setConsultName] = useState('');
   const [consultPhone, setConsultPhone] = useState('');
@@ -128,7 +130,7 @@ export const HomePage: React.FC = () => {
 
   const activeSlide = HERO_SLIDES[slideIndex];
   const gridFeaturedProperties = PROPERTIES.filter((p) => p.featured).slice(0, 6);
-  const activeReview = TESTIMONIALS[reviewIdx];
+  const scrollingReviews = [...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS, ...TESTIMONIALS];
 
   return (
     <Layout darkHero>
@@ -148,7 +150,7 @@ export const HomePage: React.FC = () => {
             setHeroParallax({ x: nx, y: ny });
           }}
           onMouseLeave={() => setHeroParallax({ x: 0, y: 0 })}
-          className={`relative min-h-[820px] lg:min-h-[92vh] flex flex-col justify-between overflow-hidden pt-28 pb-10 lg:pt-36 lg:pb-12 transition-colors duration-300 ${
+          className={`relative min-h-[600px] lg:min-h-[76vh] max-h-[780px] flex flex-col justify-between overflow-hidden pt-24 pb-7 lg:pt-28 lg:pb-9 transition-colors duration-300 ${
             isDark ? 'bg-[#21191E] text-[#F7EEEE]' : 'bg-[#F4E9E8] text-[#30252A]'
           }`}
         >
@@ -199,31 +201,31 @@ export const HomePage: React.FC = () => {
             );
           })}
 
-          <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 my-auto py-8 lg:py-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-              <div key={activeSlide.id} className="lg:col-span-8 space-y-6">
-                <div className="animate-hero-up inline-flex items-center gap-2.5 rounded-[4px] border border-[var(--border)] bg-[var(--card)]/92 px-3.5 py-1.5 backdrop-blur-xs">
+          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10 my-auto py-4 lg:py-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+              <div key={activeSlide.id} className="lg:col-span-8 space-y-4">
+                <div className="animate-hero-up inline-flex items-center gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--card)]/92 px-3 py-1 backdrop-blur-xs">
                   <Sparkles className="h-3.5 w-3.5 text-[var(--primary)]" />
                   <span className="eyebrow text-[var(--accent)]">
                     {t(activeSlide.tagAr, activeSlide.tagEn)}
                   </span>
                 </div>
 
-                <h1 className="animate-hero-up-delay-1 font-editorial display-title text-[2.45rem] sm:text-[3.5rem] lg:text-[4.55rem] font-semibold text-[var(--accent)] max-w-4xl">
+                <h1 className="animate-hero-up-delay-1 font-editorial display-title text-[2rem] sm:text-[2.85rem] lg:text-[3.55rem] font-semibold text-[var(--accent)] max-w-3xl">
                   {t(activeSlide.titleAr, activeSlide.titleEn)}
                 </h1>
 
-                <p className="animate-hero-up-delay-2 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--ink-2)]">
+                <p className="animate-hero-up-delay-2 max-w-xl text-sm sm:text-base leading-relaxed text-[var(--ink-2)]">
                   {t(activeSlide.subtitleAr, activeSlide.subtitleEn)}
                 </p>
 
-                <div className="animate-hero-up-delay-3 flex flex-wrap items-center gap-3.5 pt-2">
+                <div className="animate-hero-up-delay-3 flex flex-wrap items-center gap-3 pt-1">
                   <SplitPillLink
                     to="/properties-list"
                     label={t('استكشف الشقق المتاحة', 'Explore Available Residences')}
                     variant="primary"
                   />
-                  <Link to="/neighborhoods" className="btn-outline-dark">
+                  <Link to="/neighborhoods" className="btn-outline-dark !py-2.5 !px-5 !text-xs">
                     <span>{t('تصفح أحياء الرياض', 'Browse Riyadh Districts')}</span>
                   </Link>
                 </div>
@@ -236,7 +238,7 @@ export const HomePage: React.FC = () => {
                     type="button"
                     onClick={() => setIntroActive(true)}
                     title={t('إعادة العرض السينمائي', 'Replay Cinematic Intro')}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[var(--primary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-semibold text-[var(--primary)] hover:text-[var(--accent)] transition-colors cursor-pointer"
                   >
                     <Play className="h-3 w-3 fill-current" />
                     <span className="hidden sm:inline">{t('عرض المقدمة', 'Intro')}</span>
@@ -302,12 +304,12 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Editorial Search Console */}
-          <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12 mt-6">
+          <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10 mt-4">
             <form
               onSubmit={handleHeroSearch}
-              className="rounded-[6px] border border-[var(--border)] border-t-[2px] border-t-[var(--primary)] bg-[var(--card)]/96 backdrop-blur-sm text-[var(--ink)] shadow-[var(--shadow-card)] p-4 sm:p-5 lg:p-6 transition-colors duration-300"
+              className="rounded-[6px] border border-[var(--border)] border-t-[2px] border-t-[var(--primary)] bg-[var(--card)]/96 backdrop-blur-sm text-[var(--ink)] shadow-[var(--shadow-card)] p-3.5 sm:p-4 lg:p-5 transition-colors duration-300"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
                 <div className="lg:col-span-4">
                   <label
                     htmlFor="hero-district"
@@ -389,19 +391,19 @@ export const HomePage: React.FC = () => {
       ====================================================================== */}
       <ScrollThemeZone theme="light">
         {/* Section 02 — Achievements Ledger */}
-        <section className="border-b border-[var(--border)] py-16 lg:py-20">
-          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <section className="border-b border-[var(--border)] py-10 lg:py-14">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
             <Reveal>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
                 <div>
                   <p className="eyebrow text-[var(--gold-ink)]">
                     {t('01 / إنجازاتنا', '01 / OUR ACHIEVEMENTS')}
                   </p>
-                  <h2 className="font-display display-title text-3xl sm:text-4xl text-[var(--ink)] mt-2">
+                  <h2 className="font-display display-title text-2xl sm:text-3xl lg:text-[2.2rem] text-[var(--ink)] mt-1.5">
                     {t('منصتنا في أرقام', 'Our Platform in Numbers')}
                   </h2>
                 </div>
-                <p className="max-w-md text-sm text-[var(--ink-2)]">
+                <p className="max-w-md text-xs sm:text-sm text-[var(--ink-2)]">
                   {t(
                     'أرقام حقيقية تعكس ثقة السكان وحجم محفظة ماشي التشغيلية في مختلف أحياء الرياض.',
                     'Verified portfolio figures reflecting resident trust and Mashi’s managed footprint across Riyadh.'
@@ -413,15 +415,15 @@ export const HomePage: React.FC = () => {
             <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-s border-[var(--border)]">
               {ANIMATED_STATS.map((stat, idx) => (
                 <Reveal key={stat.labelEn} delay={idx * 85}>
-                  <div className="group h-full border-e border-b border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 transition-colors hover:bg-[var(--surface)]">
-                    <p className="font-display text-4xl sm:text-5xl font-semibold text-[var(--accent)]">
+                  <div className="group h-full border-e border-b border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 transition-colors hover:bg-[var(--surface)]">
+                    <p className="font-display text-3xl sm:text-4xl font-semibold text-[var(--accent)]">
                       <CountUp target={stat.target} suffix={stat.suffix} />
                     </p>
-                    <div className="my-3 h-[2px] w-8 bg-[var(--primary)] transition-all duration-300 group-hover:w-14" />
-                    <p className="text-sm font-semibold text-[var(--ink)]">
+                    <div className="my-2.5 h-[2px] w-7 bg-[var(--primary)] transition-all duration-300 group-hover:w-12" />
+                    <p className="text-xs sm:text-sm font-semibold text-[var(--ink)]">
                       {t(stat.labelAr, stat.labelEn)}
                     </p>
-                    <p className="mt-1 text-xs text-[var(--ink-2)]">
+                    <p className="mt-1 text-[11.5px] text-[var(--ink-2)]">
                       {t(stat.noteAr, stat.noteEn)}
                     </p>
                   </div>
@@ -432,15 +434,15 @@ export const HomePage: React.FC = () => {
         </section>
 
         {/* Section 03 — 3D Architectural Showcase + Featured 3D Property Grid */}
-        <section className="py-20 lg:py-28 overflow-x-clip">
-          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 space-y-16">
+        <section className="py-12 lg:py-16 overflow-x-clip">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 space-y-9">
             <Reveal>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                   <p className="eyebrow text-[var(--gold-ink)]">
                     {t('02 / أجدد وأبرز وحداتنا', '02 / EXCLUSIVE ARCHITECTURAL PORTFOLIO')}
                   </p>
-                  <h2 className="font-display display-title text-3xl sm:text-5xl text-[var(--ink)] mt-2">
+                  <h2 className="font-display display-title text-2xl sm:text-3xl lg:text-[2.35rem] text-[var(--ink)] mt-1.5">
                     {t('أبرز عقاراتنا المختارة', 'Signature Curated Residences')}
                   </h2>
                 </div>
@@ -458,7 +460,7 @@ export const HomePage: React.FC = () => {
             </Reveal>
 
             {/* Balanced 6-Card Residence Grid — Row 1 glides from Right, Row 2 glides from Left */}
-            <div className="spotlight-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 pt-4">
+            <div className="spotlight-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-1">
               {gridFeaturedProperties.map((property, idx) => {
                 const isFirstRow = idx < 3;
                 return (
@@ -496,19 +498,19 @@ export const HomePage: React.FC = () => {
           <StickyOrbital3DRunway />
 
           {/* 3 Numbered Pillars Ledger Below Runway */}
-          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 pb-20">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 border-t border-[var(--border)] pt-12">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 pb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 border-t border-[var(--border)] pt-8">
               {ABOUT_CONTENT.pillars.map((pillar, idx) => (
                 <Reveal key={pillar.index} delay={idx * 90}>
                   <Tilt3DCard maxTilt={4.5} className="h-full">
-                    <div className="h-full border border-[var(--border)] bg-[var(--card)] p-7 space-y-3 rounded-[4px]">
-                      <span className="font-display text-3xl font-bold text-[var(--gold-ink)]">
+                    <div className="h-full border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 space-y-2.5 rounded-[4px]">
+                      <span className="font-display text-2xl font-bold text-[var(--gold-ink)]">
                         {pillar.index}
                       </span>
-                      <h3 className="text-base font-bold text-[var(--ink)]">
+                      <h3 className="text-sm sm:text-base font-bold text-[var(--ink)]">
                         {t(pillar.titleAr, pillar.titleEn)}
                       </h3>
-                      <p className="text-sm leading-relaxed text-[var(--ink-2)]">
+                      <p className="text-xs sm:text-sm leading-relaxed text-[var(--ink-2)]">
                         {t(pillar.descAr, pillar.descEn)}
                       </p>
                     </div>
@@ -525,19 +527,19 @@ export const HomePage: React.FC = () => {
       ====================================================================== */}
       <ScrollThemeZone theme="dark">
         {/* Why Choose Us Matrix (#services) */}
-        <section id="services" className="py-20 lg:py-28">
-          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <section id="services" className="py-12 lg:py-16">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
             <Reveal>
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end mb-9">
                 <div className="lg:col-span-7">
                   <p className="eyebrow text-[var(--gold-ink)]">
                     {t('05 / لماذا تختارنا', '05 / WHY CHOOSE US')}
                   </p>
-                  <h2 className="font-display display-title text-3xl sm:text-5xl text-[var(--ink)] mt-2">
+                  <h2 className="font-display display-title text-2xl sm:text-3xl lg:text-[2.35rem] text-[var(--ink)] mt-1.5">
                     {t('مميزات خدماتنا الاستثنائية', 'Our Exceptional Service Features')}
                   </h2>
                 </div>
-                <p className="lg:col-span-5 text-sm leading-relaxed text-[var(--ink-2)]">
+                <p className="lg:col-span-5 text-xs sm:text-sm leading-relaxed text-[var(--ink-2)]">
                   {t(
                     'نحرص في منصتنا على تقديم أفضل مستويات الخدمة لضمان تجربة سكنية واستثمارية فريدة وموثوقة تفوق توقعاتكم.',
                     'We uphold hospitality-grade standards across every managed building to deliver a reliable, seamless living experience that exceeds expectations.'
@@ -546,20 +548,20 @@ export const HomePage: React.FC = () => {
               </div>
             </Reveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {WHY_CHOOSE_US.map((feature, idx) => (
                 <Reveal key={feature.index} delay={idx * 90} className="h-full">
                   <Tilt3DCard maxTilt={5.5} className="h-full">
-                    <div className="group relative h-full border border-[var(--border)] bg-[var(--card)] p-7 sm:p-8 rounded-[6px] transition-colors hover:border-[var(--primary)]">
+                    <div className="group relative h-full border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 rounded-[6px] transition-colors hover:border-[var(--primary)]">
                       <span className="absolute inset-x-0 top-0 h-[2px] bg-[var(--primary)] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center" />
-                      <span className="font-display text-3xl font-semibold text-[var(--primary)]">
+                      <span className="font-display text-2xl font-semibold text-[var(--primary)]">
                         {feature.index}
                       </span>
-                      <div className="my-5 h-px w-10 bg-[var(--secondary)] transition-all duration-300 group-hover:w-16 group-hover:bg-[var(--primary)]" />
-                      <h3 className="font-editorial text-2xl font-semibold text-[var(--accent)]">
+                      <div className="my-3.5 h-px w-8 bg-[var(--secondary)] transition-all duration-300 group-hover:w-14 group-hover:bg-[var(--primary)]" />
+                      <h3 className="font-editorial text-lg sm:text-xl font-semibold text-[var(--accent)]">
                         {t(feature.titleAr, feature.titleEn)}
                       </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[var(--ink-2)]">
+                      <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[var(--ink-2)]">
                         {t(feature.descAr, feature.descEn)}
                       </p>
                     </div>
@@ -574,15 +576,15 @@ export const HomePage: React.FC = () => {
         <RiyadhMarquee />
 
         {/* Mashi Journal with Magnetic Custom Cursor */}
-        <section className="py-20 lg:py-28">
-          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 space-y-12">
+        <section className="py-12 lg:py-16">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 space-y-8">
             <Reveal>
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                   <p className="eyebrow text-[var(--gold-ink)]">
                     {t('06 / المركز الإعلامي ومدونة ماشي', '06 / MASHI JOURNAL & INSIGHTS')}
                   </p>
-                  <h2 className="font-display display-title text-3xl sm:text-5xl text-[var(--ink)] mt-2">
+                  <h2 className="font-display display-title text-2xl sm:text-3xl lg:text-[2.35rem] text-[var(--ink)] mt-1.5">
                     {t('الأكثر رواجًا من مدونتنا', 'Trending from Our Journal')}
                   </h2>
                 </div>
@@ -603,96 +605,111 @@ export const HomePage: React.FC = () => {
           ZONE 6 (AUTO LIGHT): TESTIMONIALS & PRIVATE CONSULTATION CONCIERGE
       ====================================================================== */}
       <ScrollThemeZone theme="light">
-        {/* Testimonials Sanctuary */}
-        <section id="agents" className="border-t border-[var(--border)] py-20 lg:py-24">
-          <div className="mx-auto max-w-[980px] px-5 sm:px-8 text-center">
+        {/* Testimonials — Compact 3-Card Side-by-Side Horizontal Scrolling Showcase */}
+        <section id="agents" className="border-t border-[var(--border)] py-11 lg:py-14 overflow-hidden">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
             <Reveal>
-              <p className="eyebrow text-[var(--gold-ink)]">
-                {t('07 / شهادات عملائنا', '07 / CLIENT TESTIMONIALS')}
-              </p>
-              <h2 className="font-display display-title text-3xl sm:text-5xl text-[var(--ink)] mt-2">
-                {t('آراء عملائنا المميزين', 'Our Featured Client Reviews')}
-              </h2>
-            </Reveal>
-
-            <Reveal delay={100}>
-              <div className="mt-12 bg-[var(--card)] border border-[var(--border)] p-8 sm:p-14 relative rounded-[6px]">
-                <div className="flex justify-center gap-1.5 mb-6">
-                  {Array.from({ length: activeReview.rating }).map((_, idx) => (
-                    <Star key={idx} className="h-4 w-4 fill-[var(--primary)] text-[var(--primary)]" />
-                  ))}
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+                <div>
+                  <p className="eyebrow text-[var(--gold-ink)]">
+                    {t('07 / شهادات عملائنا', '07 / CLIENT TESTIMONIALS')}
+                  </p>
+                  <h2 className="font-display display-title text-2xl sm:text-3xl lg:text-[2.2rem] text-[var(--ink)] mt-1.5">
+                    {t('آراء عملائنا المميزين', 'Our Featured Client Reviews')}
+                  </h2>
                 </div>
 
-                <div key={activeReview.id} className="animate-hero-up">
-                  <blockquote className="font-editorial text-2xl sm:text-3xl text-[var(--accent)] leading-relaxed">
-                    {t(activeReview.quoteAr, activeReview.quoteEn)}
-                  </blockquote>
-
-                  <div className="mt-8 pt-6 border-t border-[var(--border)] flex flex-col items-center gap-1">
-                    <p className="text-base font-semibold text-[var(--primary)]">
-                      {t(activeReview.nameAr, activeReview.nameEn)}
-                    </p>
-                    <p className="text-xs text-[var(--ink-2)]">
-                      {t(activeReview.cityAr, activeReview.cityEn)} ·{' '}
-                      {t(activeReview.verifiedNoteAr, activeReview.verifiedNoteEn)}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-8 flex items-center justify-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setReviewIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
-                    }
-                    aria-label={t('التقييم السابق', 'Previous testimonial')}
-                    className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-ink)] cursor-pointer"
-                  >
-                    {isRtl ? <ChevronRight className="h-4 w-4" /> : <ChevronLeft className="h-4 w-4" />}
-                  </button>
-
-                  <div className="flex items-center gap-2">
-                    {TESTIMONIALS.map((item, idx) => (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => setReviewIdx(idx)}
-                        aria-label={`Review ${idx + 1}`}
-                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          idx === reviewIdx ? 'w-9 bg-[var(--primary)]' : 'w-2.5 bg-[var(--secondary)]'
-                        }`}
-                      />
-                    ))}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setReviewIdx((prev) => (prev + 1) % TESTIMONIALS.length)}
-                    aria-label={t('التقييم التالي', 'Next testimonial')}
-                    className="flex h-10 w-10 items-center justify-center rounded-[4px] border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:border-[var(--primary)] hover:bg-[var(--primary)] hover:text-[var(--primary-ink)] cursor-pointer"
-                  >
-                    {isRtl ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setReviewsPaused((p) => !p)}
+                  className="inline-flex items-center gap-2 self-start sm:self-auto rounded-[4px] border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--primary)] transition-colors cursor-pointer"
+                >
+                  {reviewsPaused ? (
+                    <Play className="h-3.5 w-3.5 text-[var(--primary)] fill-current" />
+                  ) : (
+                    <Pause className="h-3.5 w-3.5 text-[var(--primary)]" />
+                  )}
+                  <span>
+                    {reviewsPaused
+                      ? t('تشغيل التمرير التلقائي', 'Resume Scrolling')
+                      : t('تمرير تلقائي سلس', 'Smooth Auto-Scroll')}
+                  </span>
+                </button>
               </div>
             </Reveal>
+
+            {/* Compact 3-Card Horizontal Scrolling Track with Soft Editorial Edge Fades */}
+            <div dir="ltr" className="relative overflow-hidden py-1">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 sm:w-16 bg-gradient-to-r from-[var(--canvas)] to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 sm:w-16 bg-gradient-to-l from-[var(--canvas)] to-transparent"
+              />
+
+              <div
+                className={`animate-reviews-marquee gap-5 pr-5 ${reviewsPaused ? 'is-paused' : ''}`}
+              >
+                {scrollingReviews.map((review, idx) => (
+                  <article
+                    key={`${review.id}-${idx}`}
+                    dir={isRtl ? 'rtl' : 'ltr'}
+                    className="luxury-card group flex w-[300px] sm:w-[345px] lg:w-[375px] shrink-0 flex-col justify-between rounded-[6px] border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--primary)]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-3.5">
+                        <div className="flex items-center gap-1">
+                          {Array.from({ length: review.rating }).map((_, sIdx) => (
+                            <Star
+                              key={sIdx}
+                              className="h-3.5 w-3.5 fill-[var(--primary)] text-[var(--primary)]"
+                            />
+                          ))}
+                        </div>
+                        <Quote className="h-4 w-4 text-[var(--primary)]/45" />
+                      </div>
+
+                      <blockquote className="font-editorial text-sm sm:text-base font-medium text-[var(--accent)] leading-relaxed line-clamp-3">
+                        {t(review.quoteAr, review.quoteEn)}
+                      </blockquote>
+                    </div>
+
+                    <div className="mt-4 pt-3.5 border-t border-[var(--border)] flex items-center gap-3">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)] text-xs font-bold text-[var(--primary)]">
+                        {t(review.nameAr, review.nameEn).charAt(0)}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-semibold text-[var(--ink)] truncate">
+                          {t(review.nameAr, review.nameEn)}
+                        </p>
+                        <p className="text-[11px] text-[var(--ink-2)] truncate">
+                          {t(review.cityAr, review.cityEn)} · {t(review.verifiedNoteAr, review.verifiedNoteEn)}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* Private Consultation Concierge (#contact) */}
-        <section id="contact" className="pb-24 pt-6">
-          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <section id="contact" className="pb-14 pt-4">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
             <Reveal>
-              <div className="grid grid-cols-1 lg:grid-cols-12 border border-[var(--border-strong)] bg-[var(--card)] shadow-2xl overflow-hidden rounded-[4px]">
-                <div className="editorial-plum-band lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between">
-                  <div className="space-y-5">
+              <div className="grid grid-cols-1 lg:grid-cols-12 border border-[var(--border-strong)] bg-[var(--card)] shadow-[var(--shadow-card)] overflow-hidden rounded-[6px]">
+                <div className="editorial-plum-band lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+                  <div className="space-y-4">
                     <p className="eyebrow text-[#E8C4C5]">
                       {t('08 / تواصل حصري', '08 / EXCLUSIVE CONTACT')}
                     </p>
-                    <h2 className="font-editorial display-title text-3xl sm:text-4xl text-[#F7EEEE]">
+                    <h2 className="font-editorial display-title text-2xl sm:text-3xl text-[#F7EEEE]">
                       {t('لنبني مستقبلك الاستثنائي معاً', 'Let’s Build Your Exceptional Future Together')}
                     </h2>
-                    <p className="text-sm leading-relaxed text-[#E8C4C5]/85">
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#E8C4C5]/85">
                       {t(
                         'دعنا نساعدك في اتخاذ الخطوة التالية نحو سكنك الفاخر في الرياض. تواصل معنا اليوم لترتيب جلسة استشارية خاصة ومجانية أو حجز معاينة فورية.',
                         'Let our Riyadh leasing advisors guide you to the right furnished residence. Reach out today to arrange a private, complimentary consultation or viewing.'
@@ -700,7 +717,7 @@ export const HomePage: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="mt-10 space-y-4 border-t border-[#F7EEEE]/16 pt-8 text-sm">
+                  <div className="mt-7 space-y-3 border-t border-[#F7EEEE]/16 pt-6 text-sm">
                     <a
                       href={CONTACT_INFO.phoneHref}
                       className="flex items-center gap-3 text-[#F7EEEE] hover:text-[#E8C4C5] transition-colors"
@@ -719,7 +736,7 @@ export const HomePage: React.FC = () => {
                       href={CONTACT_INFO.whatsappHref}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 pt-2 text-xs font-semibold text-[#E8C4C5] hover:underline"
+                      className="inline-flex items-center gap-2 pt-1 text-xs font-semibold text-[#E8C4C5] hover:underline"
                     >
                       <MessageCircle className="h-4 w-4 text-[#D18B91]" />
                       <span>{t('محادثة مباشرة عبر واتساب', 'Direct WhatsApp Advisory')}</span>
@@ -727,7 +744,7 @@ export const HomePage: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="lg:col-span-7 p-8 sm:p-12 bg-[var(--card)]">
+                <div className="lg:col-span-7 p-6 sm:p-8 bg-[var(--card)]">
                   {consultSent ? (
                     <div className="h-full flex flex-col items-center justify-center text-center py-8 space-y-4 animate-page-enter">
                       <div className="flex h-14 w-14 items-center justify-center rounded-[4px] bg-[var(--primary-soft)] border border-[var(--primary)]/40 text-[var(--primary)]">

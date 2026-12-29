@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -82,8 +82,8 @@ export const PropertyDetailPage: React.FC = () => {
   return (
     <Layout darkHero hasMobileStickyBar>
       {/* Top Breadcrumb & Title Header */}
-      <section className="obsidian-panel-band pt-28 pb-7 border-b border-white/10">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <section className="obsidian-panel-band pt-24 pb-6 border-b border-white/10">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#848492] mb-4">
             <Link to="/" className="hover:text-[#E8C4C5]">{t('الرئيسية', 'Home')}</Link>
             <span>/</span>
@@ -127,7 +127,7 @@ export const PropertyDetailPage: React.FC = () => {
                 </span>
               </div>
 
-              <h1 className="font-display display-title text-3xl sm:text-4xl lg:text-5xl text-white">
+              <h1 className="font-display display-title text-2xl sm:text-3xl lg:text-4xl text-white">
                 {t(property.titleAr, property.titleEn)}
               </h1>
 
@@ -179,7 +179,7 @@ export const PropertyDetailPage: React.FC = () => {
       </section>
 
       {/* Main 8 / 4 Architectural Split */}
-      <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-10 lg:py-14 pb-28 lg:pb-16">
+      <section className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-8 lg:py-11 pb-24 lg:pb-12">
         {!isAvailable && (
           <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-[#F87171]/30 bg-[#261214]/70 px-6 py-4">
             <div className="text-sm text-[#FECACA]">
@@ -201,9 +201,9 @@ export const PropertyDetailPage: React.FC = () => {
           </div>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* LEFT 8 COLUMNS */}
-          <div className="lg:col-span-8 space-y-10">
+          <div className="lg:col-span-8 space-y-7">
             <div className="space-y-3">
               <div className="relative aspect-[16/10] bg-[#0B0B0F] border border-white/12 overflow-hidden group">
                 <img

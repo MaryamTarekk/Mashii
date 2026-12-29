@@ -127,15 +127,15 @@ export const Footer: React.FC = () => {
             : 'bg-[#FFFFFF] border-[#E9D9D9] shadow-[0_22px_50px_rgba(48,37,42,0.08)]'
         }`}
       >
-        <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 pt-16 sm:pt-20 pb-14">
+        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 pt-11 sm:pt-14 pb-10">
           {/* Top Monumental CTA Banner + Back-to-Top */}
           <Reveal>
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-[var(--border)]">
-              <div className="space-y-3 max-w-2xl">
+            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[var(--border)]">
+              <div className="space-y-2 max-w-2xl">
                 <p className="eyebrow text-[var(--primary)]">
                   {t('تجربة السكن الفاخر في الرياض', 'ELEVATED RIYADH LIVING')}
                 </p>
-                <h2 className="font-editorial display-title text-3xl sm:text-5xl text-[var(--accent)]">
+                <h2 className="font-editorial display-title text-2xl sm:text-3xl lg:text-[2.25rem] text-[var(--accent)]">
                   {t('هل تبحث عن شقتك المفروشة القادمة؟', 'Ready for Your Next Riyadh Address?')}
                 </h2>
               </div>
@@ -159,7 +159,7 @@ export const Footer: React.FC = () => {
           </Reveal>
 
           {/* Main 4-Column Architectural Grid */}
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8 pt-12">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-7 pt-9">
             {/* Column 1 — Brand Narrative & Direct Lines */}
             <Reveal delay={40} className="lg:col-span-4 space-y-6">
               <MashiLogo variant={isDark ? 'light' : 'dark'} showTagline />
@@ -291,20 +291,20 @@ export const Footer: React.FC = () => {
       {/* STICKY EDITORIAL WORDMARK UNDERLAY */}
       <div
         ref={unveilRef}
-        className={`sticky bottom-0 z-10 -mt-6 pt-12 pb-8 transition-colors duration-300 ${
+        className={`sticky bottom-0 z-10 -mt-5 pt-7 pb-5 transition-colors duration-300 ${
           isDark ? 'bg-[#21191E]' : 'bg-[#F4E9E8]'
         }`}
       >
-        <div className="relative z-10 mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div aria-hidden="true" className="py-5 sm:py-8 select-none text-center">
+        <div className="relative z-10 mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div aria-hidden="true" className="py-2 sm:py-3 select-none text-center">
             <p
               className={`font-editorial select-none whitespace-nowrap ${
                 isRtl ? 'font-semibold tracking-normal' : 'font-semibold tracking-[0.12em] uppercase'
               }`}
               style={{
-                fontSize: isRtl ? 'clamp(2.8rem, 9.2vw, 7.6rem)' : 'clamp(2.1rem, 7vw, 6.8rem)',
-                lineHeight: isRtl ? 1.38 : 1.15,
-                paddingBlock: '0.08em',
+                fontSize: isRtl ? 'clamp(2.2rem, 6.8vw, 5.2rem)' : 'clamp(1.8rem, 5.4vw, 4.6rem)',
+                lineHeight: isRtl ? 1.32 : 1.15,
+                paddingBlock: '0.06em',
                 color: isDark ? '#E8C4C5' : '#532E3A',
                 opacity: wordmarkOpacity * (isDark ? 0.85 : 0.9),
                 transform: `translate3d(${((spot.x - 50) * -0.1).toFixed(1)}px, ${wordmarkY.toFixed(1)}px, 0) scale(${wordmarkScale.toFixed(3)})`,
@@ -315,7 +315,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-6 text-xs text-[var(--ink-2)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-[var(--border)] pt-4 text-xs text-[var(--ink-2)] sm:flex-row sm:items-center sm:justify-between">
             <p>
               {t(
                 '© 2026 شركة ماشي للتسويق العقاري — حقوق الطبع والنشر لمالكها ماشي فقط.',

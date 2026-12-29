@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -111,9 +111,9 @@ export const PropertiesListPage: React.FC = () => {
   return (
     <Layout darkHero>
       {/* Obsidian Couture Masthead */}
-      <section className="obsidian-spotlight text-white pt-28 pb-10 border-b border-white/10">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <section className="obsidian-spotlight text-white pt-24 pb-8 border-b border-white/10">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div>
               <p className="eyebrow text-[#E8C4C5]">
                 {activeBuilding
@@ -122,7 +122,7 @@ export const PropertiesListPage: React.FC = () => {
                   ? t(`حي ${activeDistrict.nameAr} · الرياض`, `${activeDistrict.nameEn} DISTRICT · RIYADH`)
                   : t('البحث الذكي · محفظة ماشي', 'SMART DISCOVERY · MASHI PORTFOLIO')}
               </p>
-              <h1 className="font-display display-title text-3xl sm:text-5xl text-white mt-2">
+              <h1 className="font-display display-title text-2xl sm:text-4xl text-white mt-1.5">
                 {activeBuilding
                   ? t(`شقق ${activeBuilding.nameAr}`, `${activeBuilding.nameEn} Residences`)
                   : activeDistrict
@@ -162,8 +162,8 @@ export const PropertiesListPage: React.FC = () => {
       </section>
 
       {/* Adaptive Sticky Filter Bar */}
-      <section className="theme-surface sticky top-[74px] z-30 bg-[var(--surface)]/96 backdrop-blur-md border-b border-[var(--border)]">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-3.5">
+      <section className="theme-surface sticky top-[62px] z-30 bg-[var(--surface)]/96 backdrop-blur-md border-b border-[var(--border)]">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-3">
           {/* Mobile Compact Trigger Row */}
           <div className="flex lg:hidden items-center justify-between gap-3">
             <button
@@ -328,7 +328,7 @@ export const PropertiesListPage: React.FC = () => {
       </section>
 
       {/* Main Content Container */}
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-10 lg:py-14 space-y-12 overflow-x-clip">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-10 lg:py-14 space-y-12 overflow-x-clip">
         {activeBuilding && (
           <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#E8C4C5]/30 bg-[#30232A] overflow-hidden">
             <div className="lg:col-span-4 aspect-[16/10] lg:aspect-auto lg:h-[260px] bg-[#21191E]">

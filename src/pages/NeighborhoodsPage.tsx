@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Building2, MapPin } from 'lucide-react';
 import { Layout } from '../components/Layout';
@@ -12,16 +12,16 @@ export const NeighborhoodsPage: React.FC = () => {
 
   return (
     <Layout darkHero>
-      <section className="obsidian-spotlight text-white pt-32 pb-16 border-b border-white/10">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="max-w-3xl space-y-4">
+      <section className="obsidian-spotlight text-white pt-24 pb-10 border-b border-white/10">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-3xl space-y-3">
             <p className="eyebrow text-[#E8C4C5]">
               {t('دليل أحياء الرياض · 7 مواقع مختارة', 'RIYADH NEIGHBORHOOD ATLAS · 7 CURATED DISTRICTS')}
             </p>
-            <h1 className="font-display display-title text-4xl sm:text-6xl text-white">
+            <h1 className="font-display display-title text-3xl sm:text-4xl lg:text-[2.6rem] text-white">
               {t('أحياء الرياض في محفظة ماشي', 'Riyadh Districts in Mashi’s Portfolio')}
             </h1>
-            <p className="text-base leading-relaxed text-[#C2AEB4]">
+            <p className="text-sm sm:text-base leading-relaxed text-[#C2AEB4]">
               {t(
                 'نختار مواقع مجمعاتنا السكنية بعناية فائقة لتضعك على بُعد دقائق من محطات مترو الرياض، المراكز المالية، المدن الطبية، وأرقى الوجهات الترفيهية.',
                 'Each of our 11 managed residential complexes is positioned for effortless daily connectivity—minutes from Riyadh Metro stations, KAFD, medical cities, and premier lifestyle destinations.'
@@ -31,16 +31,16 @@ export const NeighborhoodsPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-16 lg:py-24 space-y-12">
+      <section className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-10 lg:py-14 space-y-7">
         {DISTRICTS.map((district, index) => {
           const districtBuildings = BUILDINGS.filter((b) => b.districtId === district.id);
           const isReversed = index % 2 === 1;
 
           return (
             <Reveal key={district.id} delay={60}>
-              <article className="luxury-card grid grid-cols-1 lg:grid-cols-12 border border-white/12 bg-[#30232A] overflow-hidden">
+              <article className="luxury-card grid grid-cols-1 lg:grid-cols-12 border border-white/12 bg-[#30232A] overflow-hidden rounded-[6px]">
                 <div
-                  className={`lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:h-[380px] bg-[#21191E] overflow-hidden ${
+                  className={`lg:col-span-5 relative aspect-[16/10] lg:aspect-auto lg:h-[310px] bg-[#21191E] overflow-hidden ${
                     isReversed ? 'lg:order-2' : ''
                   }`}
                 >
@@ -72,12 +72,12 @@ export const NeighborhoodsPage: React.FC = () => {
                 </div>
 
                 <div
-                  className={`lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between ${
+                  className={`lg:col-span-7 p-6 sm:p-7 flex flex-col justify-between ${
                     isReversed ? 'lg:order-1' : ''
                   }`}
                 >
-                  <div className="space-y-5">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+                  <div className="space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E8C4C5]">
                         <MapPin className="h-3.5 w-3.5" />
                         {t(`الرياض · ${district.regionAr}`, `Riyadh · ${district.regionEn}`)}
@@ -90,11 +90,11 @@ export const NeighborhoodsPage: React.FC = () => {
                       </span>
                     </div>
 
-                    <h2 className="font-display display-title text-3xl sm:text-4xl text-white">
+                    <h2 className="font-display display-title text-2xl sm:text-3xl text-white">
                       {t(`حي ${district.nameAr}`, `${district.nameEn} District`)}
                     </h2>
 
-                    <p className="text-sm sm:text-base leading-relaxed text-[#C2AEB4]">
+                    <p className="text-xs sm:text-sm leading-relaxed text-[#C2AEB4]">
                       {t(district.summaryAr, district.summaryEn)}
                     </p>
 
@@ -128,7 +128,7 @@ export const NeighborhoodsPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="mt-8 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+                  <div className="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
                     <Link
                       to={`/properties-list?district_id=${district.id}`}
                       className="btn-gold text-xs"

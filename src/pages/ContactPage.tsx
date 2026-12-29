@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { Layout } from '../components/Layout';
 import { useLanguage } from '../context/LanguageContext';
@@ -20,14 +20,14 @@ export const ContactPage: React.FC = () => {
 
   return (
     <Layout darkHero>
-      <section className="obsidian-spotlight text-white pt-32 pb-16 border-b border-white/10">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl space-y-4">
+      <section className="obsidian-spotlight text-white pt-24 pb-10 border-b border-white/10">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="max-w-2xl space-y-3">
             <p className="eyebrow text-[#E8C4C5]">{t('تواصل معنا · الرياض', 'CONTACT MASHI · RIYADH')}</p>
-            <h1 className="font-display display-title text-4xl sm:text-6xl text-white">
+            <h1 className="font-display display-title text-3xl sm:text-4xl lg:text-[2.6rem] text-white">
               {t('نسعد بالتواصل معك في أي وقت', 'We Are Here to Assist You')}
             </h1>
-            <p className="text-base text-[#C2AEB4] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#C2AEB4] leading-relaxed">
               {t(
                 'سواء كنت تبحث عن شقة مفروشة للسكن الفوري أو ترغب بترتيب معاينة في أحد مجمعاتنا الـ 11 في الرياض، فريق ماشي جاهز لخدمتك.',
                 'Whether you are seeking an immediate move-in furnished residence or scheduling a private viewing across our 11 Riyadh complexes, our team is ready to help.'
@@ -37,8 +37,8 @@ export const ContactPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-16 lg:py-24">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-10 lg:py-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
           <div className="lg:col-span-5 space-y-6">
             <div className="border border-white/12 bg-[#30232A] divide-y divide-white/10">
               <a
@@ -113,7 +113,7 @@ export const ContactPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-7 border border-[#E8C4C5]/30 bg-[#30232A] p-7 sm:p-11">
+          <div className="lg:col-span-7 border border-[#E8C4C5]/30 bg-[#30232A] p-6 sm:p-8 rounded-[6px]">
             {sent ? (
               <div className="py-12 text-center space-y-4">
                 <div className="mx-auto flex h-14 w-14 items-center justify-center bg-[#E8C4C5]/15 border border-[#E8C4C5]/40 text-[#E8C4C5]">

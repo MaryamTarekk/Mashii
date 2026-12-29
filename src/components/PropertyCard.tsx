@@ -198,7 +198,7 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, variant = 
       <Link
         to={`/properties/${property.slug}`}
         onMouseMove={handleImageScrub}
-        className="relative aspect-[4/3] overflow-hidden bg-[#21191E] block"
+        className="relative aspect-[16/11] overflow-hidden bg-[#21191E] block"
       >
         {photos.map((src, idx) => (
           <img
@@ -295,47 +295,47 @@ export const PropertyCard: React.FC<PropertyCardProps> = ({ property, variant = 
       </Link>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
-        <div className="space-y-3">
+      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+        <div className="space-y-2.5">
           <div className="flex items-center justify-between">
             <p className="text-[11px] font-semibold text-[var(--primary)]">
               {t(property.buildingNameAr, property.buildingNameEn)}
             </p>
-            <span className="h-[1px] w-8 bg-[var(--secondary)] transition-all duration-300 group-hover:w-12 group-hover:bg-[var(--primary)]" />
+            <span className="h-[1px] w-7 bg-[var(--secondary)] transition-all duration-300 group-hover:w-11 group-hover:bg-[var(--primary)]" />
           </div>
 
           <Link to={`/properties/${property.slug}`} className="block">
-            <h3 className="font-display text-lg sm:text-xl font-semibold text-[var(--ink)] leading-snug group-hover:text-[var(--accent)] transition-colors duration-200 line-clamp-2">
+            <h3 className="font-display text-base sm:text-lg font-semibold text-[var(--ink)] leading-snug group-hover:text-[var(--accent)] transition-colors duration-200 line-clamp-2">
               {t(property.titleAr, property.titleEn)}
             </h3>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-[var(--ink-2)]">
-            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1">
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11.5px] text-[var(--ink-2)]">
+            <span className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5">
               <BedDouble className="h-3.5 w-3.5 text-[var(--primary)]" />
               {property.classification === 'studio'
                 ? t('استديو', 'Studio')
                 : t(`${property.rooms} غرف`, `${property.rooms} Bed`)}
             </span>
             {property.halls > 0 && (
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1">
+              <span className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5">
                 <Sofa className="h-3.5 w-3.5 text-[var(--primary)]" />
                 {t(`${property.halls} صالة`, `${property.halls} Living`)}
               </span>
             )}
-            <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1">
+            <span className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5">
               <Bath className="h-3.5 w-3.5 text-[var(--primary)]" />
               {t(`${property.bathrooms} حمام`, `${property.bathrooms} Bath`)}
             </span>
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-between border-t border-[var(--border)] pt-4">
+        <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3.5">
           <div>
-            <p className="font-display text-2xl font-semibold text-[var(--accent)] leading-none">
+            <p className="font-display text-xl font-semibold text-[var(--accent)] leading-none">
               {formatPrice(property.monthlyPrice, locale)}
             </p>
-            <p className="mt-1 text-[11px] text-[var(--ink-2)]">{t('إيجار شهري', 'Monthly Rent')}</p>
+            <p className="mt-1 text-[10.5px] text-[var(--ink-2)]">{t('إيجار شهري', 'Monthly Rent')}</p>
           </div>
 
           <Link

@@ -258,6 +258,17 @@ html[dir="rtl"] .animate-slide-progress {
   animation-play-state: paused;
 }
 
+.animate-reviews-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeLtr 42s linear infinite;
+}
+
+.animate-reviews-marquee:hover,
+.animate-reviews-marquee.is-paused {
+  animation-play-state: paused;
+}
+
 /* =========================================================================
    CONTEMPORARY EDITORIAL BUTTONS, INPUTS & SURFACES
 ========================================================================= */

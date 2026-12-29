@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ChevronDown, Info, Phone } from 'lucide-react';
 import { Layout } from '../components/Layout';
@@ -41,17 +41,17 @@ export const InfoPage: React.FC = () => {
   if (slug === 'story') {
     return (
       <Layout darkHero>
-        <section className="obsidian-spotlight text-white pt-32 pb-16 border-b border-white/10">
-          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <section className="obsidian-spotlight text-white pt-24 pb-10 border-b border-white/10">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
             <p className="eyebrow text-[#E8C4C5]">{t('عن شركة ماشي · قصتنا', 'ABOUT MASHI · OUR STORY')}</p>
-            <h1 className="font-display display-title text-4xl sm:text-6xl mt-3 max-w-3xl text-white">
+            <h1 className="font-display display-title text-3xl sm:text-4xl lg:text-[2.6rem] mt-2 max-w-3xl text-white">
               {t('شركة ماشي للتسويق العقاري', 'Mashi Real Estate Marketing')}
             </h1>
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-16 lg:py-24 space-y-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <section className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-10 lg:py-14 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-6 space-y-6">
               <p className="eyebrow text-[#E8C4C5]">{t('من نحن', 'WHO WE ARE')}</p>
               <h2 className="font-display text-3xl sm:text-4xl text-white">
@@ -101,16 +101,16 @@ export const InfoPage: React.FC = () => {
   if (slug === 'team') {
     return (
       <Layout darkHero>
-        <section className="obsidian-spotlight text-white pt-32 pb-16 border-b border-white/10">
-          <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+        <section className="obsidian-spotlight text-white pt-24 pb-10 border-b border-white/10">
+          <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
             <p className="eyebrow text-[#E8C4C5]">{t('فريقنا ورؤيتنا', 'OUR TEAM & VISION')}</p>
-            <h1 className="font-display display-title text-4xl sm:text-6xl mt-3 max-w-3xl text-white">
+            <h1 className="font-display display-title text-3xl sm:text-4xl lg:text-[2.6rem] mt-2 max-w-3xl text-white">
               {t('فريق تشغيل وإدارة عقارية متكامل في الرياض', 'Dedicated Property Operations Across Riyadh')}
             </h1>
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-16 lg:py-24 space-y-16">
+        <section className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-10 lg:py-14 space-y-10">
           <div className="max-w-3xl border-s-2 border-[#E8C4C5] ps-6 space-y-3">
             <p className="eyebrow text-[#E8C4C5]">{t('رؤيتنا', 'OUR VISION')}</p>
             <p className="font-display text-2xl sm:text-3xl text-white leading-relaxed">
@@ -145,16 +145,16 @@ export const InfoPage: React.FC = () => {
   if (slug === 'faqs') {
     return (
       <Layout darkHero>
-        <section className="obsidian-spotlight text-white pt-32 pb-16 border-b border-white/10">
-          <div className="mx-auto max-w-[1000px] px-5 sm:px-8">
+        <section className="obsidian-spotlight text-white pt-24 pb-10 border-b border-white/10">
+          <div className="mx-auto max-w-[960px] px-5 sm:px-8">
             <p className="eyebrow text-[#E8C4C5]">{t('الدعم والمعلومات', 'SUPPORT & INFORMATION')}</p>
-            <h1 className="font-display display-title text-4xl sm:text-5xl mt-3 text-white">
+            <h1 className="font-display display-title text-3xl sm:text-4xl mt-2 text-white">
               {t('الأسئلة الشائعة', 'Frequently Asked Questions')}
             </h1>
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1000px] px-5 sm:px-8 py-16 space-y-8">
+        <section className="mx-auto max-w-[960px] px-5 sm:px-8 py-10 space-y-6">
           <div className="flex items-start gap-3 border border-[#E8C4C5]/35 bg-[#E8C4C5]/8 p-4 text-xs text-[#F7EEEE]">
             <Info className="h-4 w-4 text-[#E8C4C5] shrink-0 mt-0.5" />
             <p>
@@ -248,17 +248,17 @@ export const InfoPage: React.FC = () => {
 
   return (
     <Layout darkHero>
-      <section className="obsidian-spotlight text-white pt-32 pb-16 border-b border-white/10">
+      <section className="obsidian-spotlight text-white pt-24 pb-10 border-b border-white/10">
         <div className="mx-auto max-w-[960px] px-5 sm:px-8">
           <p className="eyebrow text-[#E8C4C5]">{t(info.eyebrowAr, info.eyebrowEn)}</p>
-          <h1 className="font-display display-title text-4xl sm:text-5xl mt-3 text-white">
+          <h1 className="font-display display-title text-3xl sm:text-4xl mt-2 text-white">
             {t(info.titleAr, info.titleEn)}
           </h1>
         </div>
       </section>
 
-      <section className="mx-auto max-w-[960px] px-5 sm:px-8 py-16">
-        <div className="border border-white/12 bg-[#30232A] p-8 sm:p-12 space-y-6">
+      <section className="mx-auto max-w-[960px] px-5 sm:px-8 py-10">
+        <div className="border border-white/12 bg-[#30232A] p-6 sm:p-9 space-y-5 rounded-[6px]">
           <div className="inline-flex items-center gap-2 bg-[#E8C4C5]/12 border border-[#E8C4C5]/35 px-3 py-1.5 text-xs font-semibold text-[#E8C4C5]">
             <Info className="h-4 w-4" />
             <span>

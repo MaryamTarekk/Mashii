@@ -290,19 +290,19 @@ export const RealEstate3DExplorer: React.FC = () => {
   return (
     <section
       aria-label={t('استكشاف المشاريع السكنية الواقعي', 'Interactive Residential Compound Explorer')}
-      className="border-b border-[var(--border)] bg-[var(--canvas)] text-[var(--ink)] py-16 lg:py-24 transition-colors duration-300"
+      className="border-b border-[var(--border)] bg-[var(--canvas)] text-[var(--ink)] py-12 lg:py-16 transition-colors duration-300"
     >
-      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 space-y-7">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 space-y-5">
         {/* Clean Editorial Section Heading + Progressive Stage Indicator */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="space-y-2.5">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-1.5">
             <p className="eyebrow text-[var(--primary)]">
               {t('03 / استكشاف معماري تفاعلي', '03 / INTERACTIVE ARCHITECTURAL EXPLORER')}
             </p>
-            <h2 className="font-editorial display-title text-3xl sm:text-5xl text-[var(--accent)]">
+            <h2 className="font-editorial display-title text-2xl sm:text-3xl lg:text-[2.35rem] text-[var(--accent)]">
               {t('استكشف مجمعاتنا السكنية بواقعية', 'Explore Our Residential Projects')}
             </h2>
-            <p className="max-w-2xl text-sm text-[var(--ink-2)]">
+            <p className="max-w-2xl text-xs sm:text-sm text-[var(--ink-2)]">
               {t(
                 'اختر الحي، ثم اضغط مباشرة على أي مبنى في المنظور الجوي 2.5D لاستعراض الطوابق والمخطط المعماري للشقق والدخول في جولة بانورامية داخلية 360° حقيقية.',
                 'Select a district, click any building in the 2.5D depth-parallax aerial view to inspect floors and architectural floor plans, then step inside a true 360° panoramic walkthrough.'
@@ -383,8 +383,8 @@ export const RealEstate3DExplorer: React.FC = () => {
             isFullscreen
               ? 'h-screen rounded-none'
               : mode === 'floorplan'
-              ? 'min-h-[620px] lg:min-h-[660px]'
-              : 'h-[560px] sm:h-[620px] lg:h-[680px]'
+              ? 'min-h-[520px] lg:min-h-[550px]'
+              : 'h-[450px] sm:h-[500px] lg:h-[540px]'
           }`}
         >
           {/* MODE 1: PHOTOREALISTIC 2.5D DEPTH-PARALLAX EXTERIOR */}
@@ -427,7 +427,7 @@ export const RealEstate3DExplorer: React.FC = () => {
               {districtPanelOpen ? (
                 <aside
                   aria-label={t('اختر الحي', 'Select a District')}
-                  className="hidden md:block absolute top-5 end-5 z-20 w-[290px] rounded-[12px] border border-[var(--border)] bg-[var(--card)]/94 text-[var(--ink)] p-4 shadow-[0_24px_54px_-16px_rgba(33,25,30,0.48)] backdrop-blur-md animate-page-enter"
+                  className="hidden md:block absolute top-4 end-4 z-20 w-[255px] rounded-[10px] border border-[var(--border)] bg-[var(--card)]/94 text-[var(--ink)] p-3.5 shadow-[0_20px_48px_-16px_rgba(33,25,30,0.48)] backdrop-blur-md animate-page-enter"
                 >
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-[var(--border)]">
                     <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--accent)]">

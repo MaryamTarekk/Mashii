@@ -1,4 +1,4 @@
-﻿import React, { useMemo } from 'react';
+import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Calendar, Clock, User } from 'lucide-react';
 import { Layout } from '../components/Layout';
@@ -27,8 +27,8 @@ export const BlogDetailPage: React.FC = () => {
 
   return (
     <Layout darkHero>
-      <article className="pt-28 pb-20">
-        <header className="mx-auto max-w-[960px] px-5 sm:px-8 space-y-6">
+      <article className="pt-24 pb-14">
+        <header className="mx-auto max-w-[920px] px-5 sm:px-8 space-y-4">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-[#848492]">
             <Link to="/" className="hover:text-[#E8C4C5]">{t('الرئيسية', 'Home')}</Link>
             <span>/</span>
@@ -39,11 +39,11 @@ export const BlogDetailPage: React.FC = () => {
             </span>
           </nav>
 
-          <h1 className="font-display display-title text-3xl sm:text-5xl text-white">
+          <h1 className="font-display display-title text-2xl sm:text-4xl text-white">
             {t(article.titleAr, article.titleEn)}
           </h1>
 
-          <p className="text-lg leading-relaxed text-[#C2AEB4]">
+          <p className="text-sm sm:text-base leading-relaxed text-[#C2AEB4]">
             {t(article.excerptAr, article.excerptEn)}
           </p>
 
@@ -63,7 +63,7 @@ export const BlogDetailPage: React.FC = () => {
           </div>
         </header>
 
-        <div className="mx-auto max-w-[1140px] px-5 sm:px-8 mt-10">
+        <div className="mx-auto max-w-[1080px] px-5 sm:px-8 mt-7">
           <div className="aspect-[16/9] overflow-hidden border border-white/12 bg-[#30232A]">
             <img
               src={article.coverImage}
@@ -73,8 +73,8 @@ export const BlogDetailPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="mx-auto max-w-[1140px] px-5 sm:px-8 mt-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-8 space-y-10">
+        <div className="mx-auto max-w-[1080px] px-5 sm:px-8 mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-8 space-y-7">
             {article.sections.map((section) => (
               <section key={section.headingEn} className="space-y-4">
                 <h2 className="font-display text-2xl sm:text-3xl text-white">
@@ -155,7 +155,7 @@ export const BlogDetailPage: React.FC = () => {
           </aside>
         </div>
 
-        <section className="mx-auto max-w-[1140px] px-5 sm:px-8 mt-20 pt-14 border-t border-white/10">
+        <section className="mx-auto max-w-[1080px] px-5 sm:px-8 mt-14 pt-10 border-t border-white/10">
           <h2 className="font-display text-3xl text-white mb-8">
             {t('مقالات ذات صلة', 'Related Articles')}
           </h2>

@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/Layout';
 import { useLanguage } from '../context/LanguageContext';
@@ -9,14 +9,14 @@ export const SitemapPage: React.FC = () => {
 
   return (
     <Layout darkHero>
-      <section className="obsidian-spotlight text-white pt-32 pb-14 border-b border-white/10">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
+      <section className="obsidian-spotlight text-white pt-24 pb-10 border-b border-white/10">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <p className="eyebrow text-[#E8C4C5]">{t('دليل صفحات الموقع', 'COMPLETE SITE DIRECTORY')}</p>
-          <h1 className="font-display display-title text-4xl sm:text-5xl mt-2 text-white">
+          <h1 className="font-display display-title text-3xl sm:text-4xl mt-1.5 text-white">
             {t('خريطة الموقع', 'Sitemap')}
           </h1>
 
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 border-t border-s border-white/12">
+          <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 border-t border-s border-white/12">
             {[
               { n: '190', ar: 'عقار مسجل', en: 'Listed Properties' },
               { n: '11', ar: 'مجمع وعمارة', en: 'Residential Buildings' },
@@ -32,8 +32,8 @@ export const SitemapPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-14 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <section className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-10 space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           <div className="border border-white/12 bg-[#30232A] p-7 space-y-4">
             <h2 className="font-display text-2xl text-white border-b border-white/10 pb-3">
               {t('الصفحات الرئيسية', 'Core Pages')}

@@ -1,4 +1,4 @@
-﻿import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Search } from 'lucide-react';
 import { Layout } from '../components/Layout';
@@ -70,12 +70,12 @@ export const BlogListPage: React.FC = () => {
 
   return (
     <Layout darkHero>
-      <section className="obsidian-spotlight text-white pt-32 pb-16 border-b border-white/10">
-        <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-3">
+      <section className="obsidian-spotlight text-white pt-24 pb-10 border-b border-white/10">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-7 space-y-2.5">
               <p className="eyebrow text-[#E8C4C5]">{t('مجلة ماشي العقارية', 'MASHI JOURNAL')}</p>
-              <h1 className="font-display display-title text-4xl sm:text-6xl text-white">
+              <h1 className="font-display display-title text-3xl sm:text-4xl lg:text-[2.6rem] text-white">
                 {t('أفكار ورؤى لخطوتك السكنية القادمة', 'Ideas for Your Next Move in Riyadh')}
               </h1>
               <p className="text-sm sm:text-base text-[#C2AEB4] max-w-2xl">
@@ -102,7 +102,7 @@ export const BlogListPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="mt-10 flex flex-wrap gap-2">
+          <div className="mt-6 flex flex-wrap gap-2">
             {BLOG_CATEGORIES.map((cat) => {
               const active = category === cat.id;
               return (
@@ -124,7 +124,7 @@ export const BlogListPage: React.FC = () => {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-14 lg:py-20">
+      <section className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-10 lg:py-14">
         {filteredArticles.length === 0 ? (
           <div className="border border-white/10 bg-[#30232A] p-14 text-center space-y-3">
             <h2 className="font-display text-3xl text-white">
@@ -142,13 +142,13 @@ export const BlogListPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <div className="space-y-14">
+          <div className="space-y-9">
             {leadArticle && (
               <Link
                 to={`/blog/${leadArticle.slugEn}`}
-                className="luxury-card group grid grid-cols-1 lg:grid-cols-12 border border-white/12 bg-[#30232A] overflow-hidden"
+                className="luxury-card group grid grid-cols-1 lg:grid-cols-12 border border-white/12 bg-[#30232A] overflow-hidden rounded-[6px]"
               >
-                <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:h-[420px] bg-[#21191E] overflow-hidden">
+                <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto lg:h-[340px] bg-[#21191E] overflow-hidden">
                   <img
                     src={leadArticle.coverImage}
                     alt={t(leadArticle.titleAr, leadArticle.titleEn)}

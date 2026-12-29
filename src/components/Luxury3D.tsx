@@ -280,7 +280,7 @@ export const ArchitecturalShowcase3D: React.FC = () => {
       {/* Main Horizontal Auto-Scrolling Architectural Track */}
       <div
         dir="ltr"
-        className="relative h-[540px] sm:h-[580px] lg:h-[620px] w-full overflow-hidden rounded-[8px] border border-[var(--border)] bg-[#21191E]"
+        className="relative h-[410px] sm:h-[445px] lg:h-[475px] w-full overflow-hidden rounded-[8px] border border-[var(--border)] bg-[#21191E]"
       >
         <div
           className="flex h-full w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
@@ -324,7 +324,7 @@ export const ArchitecturalShowcase3D: React.FC = () => {
                 />
 
                 {/* Top Bar Inside Slide */}
-                <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-5 sm:p-8">
+                <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-4 sm:p-6">
                   <div className="flex flex-wrap items-center gap-2">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-[4px] px-3.5 py-1.5 text-xs font-semibold backdrop-blur-xs border ${
@@ -351,19 +351,19 @@ export const ArchitecturalShowcase3D: React.FC = () => {
                 </div>
 
                 {/* Bottom Split Overlay */}
-                <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
-                  <div className="lg:col-span-7 space-y-3.5 text-[#F7EEEE]">
+                <div className="absolute inset-x-0 bottom-0 z-10 p-4 sm:p-6 lg:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+                  <div className="lg:col-span-7 space-y-2.5 text-[#F7EEEE]">
                     <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E8C4C5] sm:hidden">
                       <MapPin className="h-3.5 w-3.5" />
                       {t(`الرياض · حي ${item.districtAr}`, `Riyadh · ${item.districtEn}`)}
                     </p>
-                    <h3 className="font-editorial display-title text-2xl sm:text-4xl lg:text-[2.6rem] text-[#F7EEEE] leading-[1.18] max-w-2xl">
+                    <h3 className="font-editorial display-title text-xl sm:text-3xl lg:text-[2.1rem] text-[#F7EEEE] leading-[1.2] max-w-xl">
                       {t(item.titleAr, item.titleEn)}
                     </h3>
-                    <p className="max-w-xl text-sm text-[#F7EEEE]/82 leading-relaxed line-clamp-2 hidden sm:block">
+                    <p className="max-w-lg text-xs sm:text-sm text-[#F7EEEE]/82 leading-relaxed line-clamp-2 hidden sm:block">
                       {t(item.descriptionAr, item.descriptionEn)}
                     </p>
-                    <div className="pt-2">
+                    <div className="pt-1.5">
                       <SplitPillLink
                         to={`/properties/${item.slug}`}
                         label={t('اكتشف التفاصيل والحجز', 'Explore Residence')}
@@ -374,20 +374,20 @@ export const ArchitecturalShowcase3D: React.FC = () => {
 
                   {/* Editorial Floating Spec Card */}
                   <div
-                    className={`lg:col-span-5 rounded-[6px] p-5 sm:p-6 border transition-colors duration-300 ${
+                    className={`lg:col-span-5 rounded-[6px] p-4 sm:p-5 border transition-colors duration-300 ${
                       isDark
                         ? 'bg-[#30232A]/95 text-[#F7EEEE] border-[#49343D]'
                         : 'bg-[#FFFFFF]/96 text-[#30252A] border-[#E9D9D9]'
                     }`}
                   >
-                    <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-4 mb-4">
+                    <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] pb-3 mb-3">
                       <div>
                         <p className="text-[11px] font-medium text-[var(--ink-2)]">
                           {billingMode === 'monthly'
                             ? t('الإيجار الشهري', 'Monthly Rate')
                             : t('الإيجار السنوي', 'Annual Rate')}
                         </p>
-                        <p className="font-display text-2xl sm:text-3xl font-semibold text-[var(--accent)] mt-0.5">
+                        <p className="font-display text-xl sm:text-2xl font-semibold text-[var(--accent)] mt-0.5">
                           {formatPrice(computedPrice, locale)}
                         </p>
                       </div>
@@ -491,7 +491,7 @@ export const ArchitecturalShowcase3D: React.FC = () => {
                 type="button"
                 onClick={() => setActiveIdx(idx)}
                 aria-label={t(item.titleAr, item.titleEn)}
-                className={`relative h-11 w-16 overflow-hidden rounded-[4px] border transition-all duration-250 cursor-pointer ${
+                className={`relative h-9 w-14 overflow-hidden rounded-[4px] border transition-all duration-250 cursor-pointer ${
                   isCurrent
                     ? 'border-[var(--primary)] ring-2 ring-[var(--primary)]/35 opacity-100'
                     : 'border-[var(--border)] opacity-60 hover:opacity-100'
@@ -519,7 +519,7 @@ export const ComplexVerticalSwitcher: React.FC = () => {
   const active = featured[selectedIdx];
 
   return (
-    <section className="relative min-h-[700px] lg:min-h-[86vh] w-full bg-[var(--canvas)] text-[var(--ink)] overflow-hidden flex items-center py-20 lg:py-24 border-y border-[var(--border)] transition-colors duration-300">
+    <section className="relative w-full bg-[var(--canvas)] text-[var(--ink)] overflow-hidden flex items-center py-12 lg:py-16 border-y border-[var(--border)] transition-colors duration-300">
       {/* Subtle Full-Bleed Architectural Photo with Calm Editorial Scrim */}
       {featured.map((b, idx) => (
         <div
@@ -546,18 +546,18 @@ export const ComplexVerticalSwitcher: React.FC = () => {
         </div>
       ))}
 
-      <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Monumental Typographic Switcher */}
-          <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2.5">
-              <Sparkles className="h-4 w-4 text-[var(--primary)]" />
+          <div className="lg:col-span-6 space-y-4">
+            <div className="inline-flex items-center gap-2">
+              <Sparkles className="h-3.5 w-3.5 text-[var(--primary)]" />
               <p className="eyebrow text-[var(--primary)]">
                 {t('مجمعات ماشي الأيقونية في الرياض', 'MASHI SIGNATURE RIYADH COMPLEXES')}
               </p>
             </div>
 
-            <div className="flex flex-col items-start gap-2 sm:gap-3 pt-2">
+            <div className="flex flex-col items-start gap-2 pt-1">
               {featured.map((b, idx) => {
                 const isActive = idx === selectedIdx;
                 return (
@@ -566,18 +566,18 @@ export const ComplexVerticalSwitcher: React.FC = () => {
                     type="button"
                     onMouseEnter={() => setSelectedIdx(idx)}
                     onClick={() => setSelectedIdx(idx)}
-                    className={`group flex items-center gap-4 text-start transition-all duration-250 cursor-pointer ${
+                    className={`group flex items-center gap-3.5 text-start transition-all duration-250 cursor-pointer ${
                       isActive
                         ? 'text-[var(--accent)] translate-x-2 rtl:-translate-x-2'
                         : 'text-[var(--ink-2)]/55 hover:text-[var(--accent)]'
                     }`}
                   >
                     <span
-                      className={`h-2.5 w-2.5 rounded-full transition-all duration-250 ${
+                      className={`h-2 w-2 rounded-full transition-all duration-250 ${
                         isActive ? 'bg-[var(--primary)] scale-100' : 'bg-[var(--secondary)] scale-50'
                       }`}
                     />
-                    <span className="font-editorial text-4xl sm:text-6xl lg:text-[4rem] font-semibold leading-none">
+                    <span className="font-editorial text-2xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-tight">
                       {t(b.nameAr, b.nameEn)}
                     </span>
                     <span
@@ -597,26 +597,26 @@ export const ComplexVerticalSwitcher: React.FC = () => {
           <div className="lg:col-span-6">
             <div
               key={active.id}
-              className="animate-hero-up rounded-[6px] border border-[var(--border)] bg-[var(--card)]/96 backdrop-blur-sm p-7 sm:p-10 space-y-6 shadow-[var(--shadow-card)]"
+              className="animate-hero-up rounded-[6px] border border-[var(--border)] bg-[var(--card)]/96 backdrop-blur-sm p-6 sm:p-7 space-y-4 shadow-[var(--shadow-card)]"
             >
-              <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
+              <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--primary)]">
-                  <MapPin className="h-4 w-4" />
+                  <MapPin className="h-3.5 w-3.5" />
                   {t(
                     `حي ${active.districtAr} · ${active.streetAr}`,
                     `${active.districtEn} · ${active.streetEn}`
                   )}
                 </span>
-                <span className="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-semibold text-[var(--accent)]">
+                <span className="rounded-[4px] border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--accent)]">
                   {t(`${active.totalUnits} شقة`, `${active.totalUnits} Apartments`)}
                 </span>
               </div>
 
-              <h3 className="font-editorial text-3xl sm:text-4xl font-semibold text-[var(--accent)]">
+              <h3 className="font-editorial text-2xl sm:text-3xl font-semibold text-[var(--accent)]">
                 {t(active.nameAr, active.nameEn)}
               </h3>
 
-              <p className="text-sm sm:text-base leading-relaxed text-[var(--ink-2)]">
+              <p className="text-xs sm:text-sm leading-relaxed text-[var(--ink-2)]">
                 {t(active.descriptionAr, active.descriptionEn)}
               </p>
 
@@ -779,8 +779,8 @@ export const StickyOrbital3DRunway: React.FC = () => {
   };
 
   return (
-    <div ref={runwayRef} className="relative lg:min-h-[330vh]">
-      <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col items-center justify-between overflow-hidden pt-24 pb-10 lg:pt-[92px] lg:pb-9 px-5 sm:px-8">
+    <div ref={runwayRef} className="relative lg:min-h-[210vh]">
+      <div className="lg:sticky lg:top-0 lg:h-screen flex flex-col items-center justify-between overflow-hidden pt-16 pb-8 lg:pt-[80px] lg:pb-7 px-5 sm:px-8">
         {/* 4 Editorial Corner Photo Windows */}
         <div aria-hidden="true" className="hidden lg:block pointer-events-none">
           {cornerReels.map((reel) => {
@@ -788,7 +788,7 @@ export const StickyOrbital3DRunway: React.FC = () => {
             return (
               <div
                 key={reel.id}
-                className={`absolute ${reel.posClass} w-[195px] h-[225px] xl:w-[220px] xl:h-[252px] rounded-[8px] overflow-hidden border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-card)]`}
+                className={`absolute ${reel.posClass} w-[165px] h-[190px] xl:w-[185px] xl:h-[212px] rounded-[8px] overflow-hidden border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-card)]`}
               >
                 <div
                   className="flex flex-col w-full h-[300%]"
@@ -845,10 +845,10 @@ export const StickyOrbital3DRunway: React.FC = () => {
                   <p className="eyebrow text-[var(--primary)]">
                     {t(ch.badgeAr, ch.badgeEn)}
                   </p>
-                  <h2 className="font-editorial display-title text-4xl xl:text-[3rem] text-[var(--accent)]">
+                  <h2 className="font-editorial display-title text-3xl xl:text-[2.45rem] text-[var(--accent)]">
                     {t(ch.titleAr, ch.titleEn)}
                   </h2>
-                  <p className="text-base leading-relaxed text-[var(--ink-2)]">
+                  <p className="text-sm sm:text-base leading-relaxed text-[var(--ink-2)]">
                     {t(ch.descAr, ch.descEn)}
                   </p>
                 </div>
@@ -965,8 +965,8 @@ export const RiyadhMarquee: React.FC = () => {
   const items = [...DISTRICTS, ...DISTRICTS];
 
   return (
-    <div className="overflow-hidden border-y border-[var(--border)] bg-[var(--card)] py-4 select-none">
-      <div className="animate-marquee flex items-center gap-10" dir="ltr">
+    <div dir="ltr" className="overflow-hidden border-y border-[var(--border)] bg-[var(--card)] py-4 select-none">
+      <div className="animate-marquee flex items-center gap-10 pr-10">
         {items.map((d, idx) => (
           <Link
             key={`${d.id}-${idx}`}
@@ -995,14 +995,14 @@ export const MagneticJournalCarousel: React.FC = () => {
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight;
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
       {BLOG_ARTICLES.slice(0, 3).map((article) => (
         <Link
           key={article.slugEn}
           to={`/blog/${article.slugEn}`}
-          className="luxury-card group flex h-full flex-col justify-between rounded-[6px] border border-[var(--border)] bg-[var(--card)] p-6 transition-colors"
+          className="luxury-card group flex h-full flex-col justify-between rounded-[6px] border border-[var(--border)] bg-[var(--card)] p-5 transition-colors"
         >
-          <div className="space-y-3 mb-6">
+          <div className="space-y-2.5 mb-4">
             <div className="flex items-center justify-between text-[11px]">
               <span className="font-semibold text-[var(--primary)]">
                 {t(article.categoryAr, article.categoryEn)}
@@ -1011,7 +1011,7 @@ export const MagneticJournalCarousel: React.FC = () => {
                 {t(article.dateAr, article.dateEn)}
               </span>
             </div>
-            <h3 className="font-display text-xl sm:text-2xl font-semibold text-[var(--accent)] leading-snug group-hover:text-[var(--primary)] transition-colors line-clamp-2">
+            <h3 className="font-display text-lg sm:text-xl font-semibold text-[var(--accent)] leading-snug group-hover:text-[var(--primary)] transition-colors line-clamp-2">
               {t(article.titleAr, article.titleEn)}
             </h3>
             <p className="text-xs leading-relaxed text-[var(--ink-2)] line-clamp-2">
@@ -1019,7 +1019,7 @@ export const MagneticJournalCarousel: React.FC = () => {
             </p>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             <div className="relative aspect-[16/10] overflow-hidden rounded-[4px] bg-[var(--surface)]">
               <img
                 src={article.coverImage}

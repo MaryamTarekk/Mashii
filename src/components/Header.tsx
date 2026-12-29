@@ -164,8 +164,8 @@ export const Header: React.FC<HeaderProps> = () => {
         }`}
       >
         <div
-          className={`mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12 transition-[height] duration-300 ${
-            scrolled ? 'h-[68px]' : 'h-[80px]'
+          className={`mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10 transition-[height] duration-300 ${
+            scrolled ? 'h-[62px]' : 'h-[72px]'
           }`}
         >
           {/* Start: Refined Brand Signature */}
@@ -370,7 +370,7 @@ export const Header: React.FC<HeaderProps> = () => {
         {/* Expandable Editorial Quick-Search Strip (Directly inside Header) */}
         {searchOpen && (
           <div className="border-t border-[var(--border)] bg-[var(--card)] animate-page-enter">
-            <div className="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12 py-4">
+            <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10 py-3.5">
               <form
                 onSubmit={handleQuickSearchSubmit}
                 className="flex flex-col md:flex-row md:items-center gap-3"

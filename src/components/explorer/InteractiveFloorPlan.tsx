@@ -113,9 +113,9 @@ export const InteractiveFloorPlan: React.FC<InteractiveFloorPlanProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 h-full w-full bg-[var(--canvas)] text-[var(--ink)]">
       {/* Interactive Architectural CAD Floor Plan (8 cols) */}
-      <div className="lg:col-span-8 flex flex-col justify-between p-5 sm:p-7 border-b lg:border-b-0 lg:border-e border-[var(--border)] bg-[var(--surface)]">
+      <div className="lg:col-span-8 flex flex-col justify-between p-4 sm:p-5 border-b lg:border-b-0 lg:border-e border-[var(--border)] bg-[var(--surface)]">
         {/* Floor Selector Bar & Legend */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-semibold text-[var(--ink-2)] me-2">
               {t('اختر الطابق:', 'Select Floor:')}
@@ -156,10 +156,10 @@ export const InteractiveFloorPlan: React.FC<InteractiveFloorPlanProps> = ({
         </div>
 
         {/* Crisp Architectural SVG Floor Plan */}
-        <div className="relative flex-1 flex items-center justify-center py-4 min-h-[340px]">
+        <div className="relative flex-1 flex items-center justify-center py-2.5 min-h-[290px]">
           <svg
             viewBox="0 0 800 520"
-            className="w-full max-w-[760px] h-auto select-none"
+            className="w-full max-w-[660px] h-auto select-none"
             role="img"
             aria-label={t(
               `مخطط الطابق ${floor} — ${building.nameAr}`,
@@ -373,9 +373,9 @@ export const InteractiveFloorPlan: React.FC<InteractiveFloorPlanProps> = ({
       </div>
 
       {/* Selected Apartment Details & 360° Walkthrough Launch Drawer (4 cols) */}
-      <div className="lg:col-span-4 flex flex-col justify-between p-5 sm:p-6 bg-[var(--card)] space-y-5">
-        <div className="space-y-4">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[6px] border border-[var(--border)] bg-[var(--surface)]">
+      <div className="lg:col-span-4 flex flex-col justify-between p-4 sm:p-5 bg-[var(--card)] space-y-3.5">
+        <div className="space-y-3">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[6px] border border-[var(--border)] bg-[var(--surface)]">
             <img
               src={activeProp.mainImage}
               alt={t(activeProp.titleAr, activeProp.titleEn)}
